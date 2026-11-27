@@ -6,7 +6,19 @@ from telegram.ext import (
 )
 
 from settings import TOKEN
-from callbacks import start, ask_phone, send_code, check_code
+from callbacks import (
+    start,
+    ask_phone,
+    send_code,
+    check_code,
+    choose_city,
+    send_order_type,
+    send_delivery,
+    send_pickup,
+    choose_branch,
+    go_back,
+    BRANCHES,
+)
 
 
 def main() -> None:
@@ -28,7 +40,7 @@ def main() -> None:
     dispatcher.add_handler(
         handler=MessageHandler(
             filters=Filters.text("⬅️ Orqaga"),
-            callback=start,
+            callback=go_back,
         )
     )
     dispatcher.add_handler(
@@ -47,6 +59,61 @@ def main() -> None:
         handler=MessageHandler(
             filters=Filters.regex(r"^\d{6}$"),
             callback=check_code,
+        )
+    )
+    dispatcher.add_handler(
+        handler=MessageHandler(
+            filters=Filters.text(
+                [
+                    "Toshkent",
+                    "Qo'qon",
+                    "Samarqand",
+                    "Andijon",
+                    "Chirchiq",
+                    "Namangan",
+                    "Buxoro",
+                    "Farg'ona",
+                    "Olmaliq",
+                    "Nurafshon",
+                    "Angren",
+                    "Yangiyo'l",
+                    "Qarshi",
+                    "Jizzax",
+                    "Guliston",
+                    "Nukus",
+                    "Urganch",
+                    "Bekobod",
+                    "Navoiy",
+                    "Termiz",
+                    "Gijduvon",
+                    "Kogon",
+                ]
+            ),
+            callback=choose_city,
+        )
+    )
+    dispatcher.add_handler(
+        handler=MessageHandler(
+            filters=Filters.text("🍕 Menyu"),
+            callback=send_order_type,
+        )
+    )
+    dispatcher.add_handler(
+        handler=MessageHandler(
+            filters=Filters.text("🚙 Yetkazish"),
+            callback=send_delivery,
+        )
+    )
+    dispatcher.add_handler(
+        handler=MessageHandler(
+            filters=Filters.text("🏃 Olib ketish"),
+            callback=send_pickup,
+        )
+    )
+    dispatcher.add_handler(
+        handler=MessageHandler(
+            filters=Filters.text(list(BRANCHES)),
+            callback=choose_branch,
         )
     )
 
